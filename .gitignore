@@ -1,0 +1,21 @@
+# mumax3 outputs (we only commit curated snapshots, not full runs)
+*.out/
+*.log
+
+# Full ovf dumps: keep only the curated snapshots under simulations/results/snapshots/
+# (untracked ovf files elsewhere are ignored)
+/m*.ovf
+/**/aya-*.out/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Python / notebooks (in case analysis scripts get added later)
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

@@ -1,0 +1,32 @@
+// Ayaram MTJ — AWAKE (high barrier)
+// CoFeB-like free layer, Ku1 = 1.2e6 J/m^3 (perpendicular)
+// Expectation: m stays near +z; -10 mT in z is far below switching field; thermal noise negligible.
+
+// geometry: 64 x 64 x 1 cells @ 1 nm
+SetGridSize(64, 64, 1)
+SetCellSize(1e-9, 1e-9, 1e-9)
+
+// material (CoFeB-like)
+Msat  = 1.3e6
+Aex   = 2e-11
+alpha = 0.01
+
+// perpendicular magnetic anisotropy (HIGH barrier)
+Ku1   = 1.2e6
+AnisU = vector(0, 0, 1)
+
+// thermal bath
+Temp  = 300
+
+// initial state: +z
+m = uniform(0, 0, 1)
+
+// external field: -z 10 mT
+B_ext = vector(0, 0, -10e-3)
+
+// output cadence
+TableAutoSave(0.1e-9)   // time series every 0.1 ns
+AutoSave(m, 1e-9)       // magnetization snapshot every 1 ns
+
+// run 50 ns
+Run(50e-9)
